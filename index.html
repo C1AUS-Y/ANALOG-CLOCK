@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTIVITY 2- ANALOG CLOCK</title>
+</head>
+
+<script>
+    function clock() {
+        //BIANCA CLAIRE L. OCHOA CS301
+        //retrieves device local time
+        const date = new Date();
+        const hours = date.getHours();
+        const minutes = date.getMinutes();
+        const seconds = date.getSeconds();
+
+        //calculates the hour, min, second
+        const hourMove = ((hours/12)*360);
+        const minuteMove = ((minutes/60)*360);
+        const secMove = ((seconds/60)*360);
+
+        //rotates according to computed value
+        document.getElementById("hour-hand").style.transform = `rotate(${hourMove}deg)`;
+        document.getElementById("min-hand").style.transform = `rotate(${minuteMove}deg)`;
+        document.getElementById("sec-hand").style.transform = `rotate(${secMove}deg)`;
+    }
+
+    //refreshes per second
+    setInterval(clock, 1000);
+    clock();
+</script>
+
+<style>
+    body {
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        margin: auto;
+        background-color: black;
+        color: white;
+    }
+
+    h1, h2 {
+        margin: 0;
+        margin-top: 50px;
+        color: gainsboro;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 50px;
+        letter-spacing: 10px;
+    }
+
+    h2 {
+        margin-top: 0;
+        opacity: 0.3;
+        font-size: 15px;
+    }
+
+    .clock-container {
+        position: absolute;
+        top: 25%;
+        bottom: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgb(255, 255, 255, 0.1);
+        width: 500px;
+        height: 500px;
+        border-radius: 100%;
+        border-style: dashed;
+    }
+
+    .clock-full {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .number {
+        font-size: 40px;
+        font-weight: bold;
+        position: absolute;
+        transform: translate(-50%, -50%);
+    }
+
+    .num12 {
+        top: 10%; left: 50%;
+    }
+
+    .num11 {
+        top: 15%; left: 30%;
+    }
+
+    .num10 {
+        top: 30%; left: 15%;
+    }
+
+    .num9 {
+        top: 50%; left: 10%;
+    }
+
+    .num8 {
+        top: 70%; left: 15%;
+    }
+
+    .num7 {
+        top: 85%; left: 30%;
+    }
+
+    .num6 {
+        top: 90%; left: 50%;
+    }
+
+    .num5 {
+        top: 85.1%; right: 27%;
+    }
+
+    .num4 {
+        top: 70%; right: 14%;
+    }
+
+    .num3 {
+        top: 50%; right: 8%;
+    }
+
+    .num2 {
+        top: 30%; right: 14%;
+    }
+
+    .num1 {
+        top: 15%; right: 27%;
+    }
+
+    .hands-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hands {
+        z-index: 1;
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        transform-origin: bottom center;
+        transition: all 0.05s;
+        transition-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1);
+    }
+    #hour-hand {
+        top: 22%;
+        background-color: white;
+        box-shadow: 5px 0  10px black;
+        height: 150px;
+        width: 5px;
+    }
+
+    #min-hand {
+        top: 10%;
+        background-color: white;
+        box-shadow: 5px 0 10px black;
+        height: 210px;
+        width: 5px;
+    }
+
+    #sec-hand {
+        top: 8%;
+        background-color: rgb(195, 34, 34);
+        width: 4px;
+        height: 220px;
+    }
+</style>
+
+<body>
+    <h1>ANALOG CLOCK</h1>
+    <h2>BIANCA CLAIRE L. OCHOA | CS-301</h2>
+    <div class ="clock-full">
+        <div class = "clock clock-container">
+        <div class ="hands-container">
+            <div class = "hands hour-hand" id="hour-hand"></div>
+            <div class = "hands min-hand" id="min-hand"></div>
+            <div class = "hands sec-hand" id="sec-hand"></div>
+        </div>
+        <div class = "number-container">
+            <div class = "number num1">1</div>
+            <div class = "number num2">2</div>
+            <div class = "number num3">3</div>
+            <div class = "number num4">4</div>
+            <div class = "number num5">5</div>
+            <div class = "number num6">6</div>
+            <div class = "number num7">7</div>
+            <div class = "number num8">8</div>
+            <div class = "number num9">9</div>
+            <div class = "number num10">10</div>
+            <div class = "number num11">11</div>
+            <div class = "number num12">12</div>
+        </div>
+    </div>
+    </div>
+    
+</body>
+</html>
